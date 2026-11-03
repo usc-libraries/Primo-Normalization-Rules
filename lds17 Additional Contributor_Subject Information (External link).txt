@@ -3,7 +3,7 @@ when
   MARC."700" has any "a,b,1"
   AND MARC."700"."1" match ".+wikidata.+"
 then
-  set TEMP"1" to MARC."700" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."700" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."700" subfields "a"
   set TEMP"3" to MARC."700" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -25,7 +25,7 @@ when
   MARC."700" has any "a,b,1"
   AND MARC."700"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."700" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."700" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."700" subfields "a"
   set TEMP"3" to MARC."700" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -49,7 +49,7 @@ when
   AND NOT MARC."700"."1" match ".+wikidata.+"
   AND NOT MARC."700"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."700" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."700" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."700" subfields "a"
   set TEMP"3" to MARC."700" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -71,7 +71,7 @@ when
   MARC."710" has any "a,b,1"
   AND MARC."710"."1" match ".+wikidata.+"
 then
-  set TEMP"1" to MARC."710" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."710" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."710" subfields "a"
   set TEMP"3" to MARC."710" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -80,7 +80,7 @@ then
   remove leading and trailing spaces (TEMP"1")
   remove substring using regex (TEMP"1","\\s+.*$")
 
-  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://www.wikidata.org/static/images/icons/wikidatawiki.svg\" alt=\"wikidata\" width=\"25\" />")
+  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://usclibraries.usc.edu/dependencies/images/logos/external/wikidatawiki.svg\" alt=\"wikidata\" width=\"25\" />")
   add prefix (TEMP"1","<a target=\"_blank\" href=\"")
   add suffix (TEMP"1","\">")
   concatenate with delimiter (TEMP"1",TEMP"2","")
@@ -93,7 +93,7 @@ when
   MARC."710" has any "a,b,1"
   AND MARC."710"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."710" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."710" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."710" subfields "a"
   set TEMP"3" to MARC."710" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -102,7 +102,7 @@ then
   remove leading and trailing spaces (TEMP"1")
   remove substring using regex (TEMP"1","\\s+.*$")
 
-  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://orcid.org/assets/vectors/orcid.logo.icon.svg\" alt=\"ORCID\" width=\"25\" />")
+  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://usclibraries.usc.edu/dependencies/images/logos/external/orcid-logo-icon.svg\" alt=\"ORCID\" width=\"25\" />")
   add prefix (TEMP"1","<a target=\"_blank\" href=\"")
   add suffix (TEMP"1","\">")
   concatenate with delimiter (TEMP"1",TEMP"2","")
@@ -117,7 +117,7 @@ when
   AND NOT MARC."710"."1" match ".+wikidata.+"
   AND NOT MARC."710"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."710" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."710" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."710" subfields "a"
   set TEMP"3" to MARC."710" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -139,7 +139,7 @@ when
   MARC."100" has any "a,b,1"
   AND MARC."100"."1" match ".+wikidata.+"
 then
-  set TEMP"1" to MARC."100" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."100" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."100" subfields "a"
   set TEMP"3" to MARC."100" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -148,7 +148,7 @@ then
   remove leading and trailing spaces (TEMP"1")
   remove substring using regex (TEMP"1","\\s+.*$")
 
-  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://www.wikidata.org/static/images/icons/wikidatawiki.svg\" alt=\"wikidata\" width=\"25\" />")
+  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://usclibraries.usc.edu/dependencies/images/logos/external/wikidatawiki.svg\" alt=\"wikidata\" width=\"25\" />")
   add prefix (TEMP"1","<a target=\"_blank\" href=\"")
   add suffix (TEMP"1","\">")
   concatenate with delimiter (TEMP"1",TEMP"2","")
@@ -161,7 +161,7 @@ when
   MARC."100" has any "a,b,1"
   AND MARC."100"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."100" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."100" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."100" subfields "a"
   set TEMP"3" to MARC."100" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -170,7 +170,7 @@ then
   remove leading and trailing spaces (TEMP"1")
   remove substring using regex (TEMP"1","\\s+.*$")
 
-  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://orcid.org/assets/vectors/orcid.logo.icon.svg\" alt=\"ORCID\" width=\"25\" />")
+  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://usclibraries.usc.edu/dependencies/images/logos/external/orcid-logo-icon.svg\" alt=\"ORCID\" width=\"25\" />")
   add prefix (TEMP"1","<a target=\"_blank\" href=\"")
   add suffix (TEMP"1","\">")
   concatenate with delimiter (TEMP"1",TEMP"2","")
@@ -185,7 +185,7 @@ when
   AND NOT MARC."100"."1" match ".+wikidata.+"
   AND NOT MARC."100"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."100" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."100" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."100" subfields "a"
   set TEMP"3" to MARC."100" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -207,7 +207,7 @@ when
   MARC."110" has any "a,b,1"
   AND MARC."110"."1" match ".+wikidata.+"
 then
-  set TEMP"1" to MARC."110" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."110" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."110" subfields "a"
   set TEMP"3" to MARC."110" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -216,7 +216,7 @@ then
   remove leading and trailing spaces (TEMP"1")
   remove substring using regex (TEMP"1","\\s+.*$")
 
-  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://www.wikidata.org/static/images/icons/wikidatawiki.svg\" alt=\"wikidata\" width=\"25\" />")
+  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://usclibraries.usc.edu/dependencies/images/logos/external/wikidatawiki.svg\" alt=\"wikidata\" width=\"25\" />")
   add prefix (TEMP"1","<a target=\"_blank\" href=\"")
   add suffix (TEMP"1","\">")
   concatenate with delimiter (TEMP"1",TEMP"2","")
@@ -229,7 +229,7 @@ when
   MARC."110" has any "a,b,1"
   AND MARC."110"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."110" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."110" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."110" subfields "a"
   set TEMP"3" to MARC."110" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
@@ -238,7 +238,7 @@ then
   remove leading and trailing spaces (TEMP"1")
   remove substring using regex (TEMP"1","\\s+.*$")
 
-  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://orcid.org/assets/vectors/orcid.logo.icon.svg\" alt=\"ORCID\" width=\"25\" />")
+  add suffix (TEMP"2","</a><img class=\"wologo\" src=\"https://usclibraries.usc.edu/dependencies/images/logos/external/orcid-logo-icon.svg\" alt=\"ORCID\" width=\"25\" />")
   add prefix (TEMP"1","<a target=\"_blank\" href=\"")
   add suffix (TEMP"1","\">")
   concatenate with delimiter (TEMP"1",TEMP"2","")
@@ -253,7 +253,7 @@ when
   AND NOT MARC."110"."1" match ".+wikidata.+"
   AND NOT MARC."110"."1" match ".+orcid.+"
 then
-  set TEMP"1" to MARC."110" sub without sort "1" delimited by " "
+  set TEMP"1" to MARC."110" subfields "1" delimited by " " remove substring using regex "^[ ]+|[ ]+$"
   set TEMP"2" to MARC."110" subfields "a"
   set TEMP"3" to MARC."110" subfields "b"
   concatenate with delimiter (TEMP"2",TEMP"3","")
